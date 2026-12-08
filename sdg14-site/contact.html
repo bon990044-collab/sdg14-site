@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Blue Depth – SDG 14 Life Below Water</title>
+  <meta name="description" content="Raising awareness of UN Sustainable Development Goal 14: Life Below Water.">
+
+  <!-- Fonts (fallback fonts are set in the CSS if these do not load) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap">
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Lets keyboard users jump past the navigation -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER AND NAVIGATION (same on every page) ===== -->
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">Blue Depth <span>SDG 14</span></a>
+
+      <!-- Menu button: only visible on mobile (see css/style.css and js/main.js) -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+
+      <nav id="nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="issue.html">The issue</a></li>
+          <li><a href="action.html">Take action</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero small">
+      <div class="wrap">
+        <h1>Join the conversation</h1>
+        <p>Share your ocean action, ask a question or suggest a clean-up. All fields are required.</p>
+      </div>
+      <svg class="waves" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 35c150-40 300 40 450 0s300-40 450 0 200 30 300 0v35H0z" fill="#eef6f9"/>
+    </svg>
+    </section>
+
+    <!-- Contact form with live validation (js/main.js, feature 6).
+         "novalidate" turns off the browser's default messages so our own are used.
+         Each .err paragraph below a field is filled in by JavaScript. -->
+    <section class="section">
+      <div class="wrap">
+        <form id="contact-form" novalidate>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name">
+            <p class="err" id="name-err" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+            <p class="err" id="email-err" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="">Choose a topic</option>
+              <option>I want to volunteer</option>
+              <option>I have a question about SDG 14</option>
+              <option>I want to share an action</option>
+            </select>
+            <p class="err" id="topic-err" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+            <p class="err" id="message-err" aria-live="polite"></p>
+          </div>
+
+          <button class="btn" type="submit">Send message</button>
+        </form>
+
+        <!-- Shown by JavaScript after a valid submission -->
+        <div class="ok" id="success" role="status" hidden>
+          <strong>Thank you!</strong> Your message was sent. Now take one action for the ocean:
+          <a style="color:#fff" href="action.html">see the list</a>.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <strong>Blue Depth</strong> is a student awareness project for UN Sustainable
+        Development Goal 14: conserve and sustainably use the oceans, seas and marine
+        resources. Data: United Nations, FAO and UNEP; figures are rounded estimates.
+      </p>
+      <p>
+        <a href="issue.html">The issue</a><br>
+        <a href="action.html">Take action</a><br>
+        <a href="contact.html">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scroll depth gauge (updated by js/main.js) -->
+  <div class="depth" id="depth" aria-hidden="true">Depth: 0 m</div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
